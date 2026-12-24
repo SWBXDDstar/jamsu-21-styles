@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 10초, 스물한 가지 그림</title>
+<meta name="description" content="잠수교가 2층 다리가 되는 10초를 스물한 가지 비주얼 스타일로 그렸습니다. 모두 클로드코드가 코드로 만든 영상입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8321f' d='M0 7h32v5H0z'/%3E%3Cpath fill='%2312242a' d='M6 12h4v14H6zM22 12h4v14h-4z'/%3E%3Cpath fill='%230b6680' d='M0 20h32v12H0z'/%3E%3C/svg%3E">
+<meta property="og:title" content="같은 10초, 스물한 가지 그림"><meta property="og:description" content="잠수교가 2층 다리가 되는 10초를 코드로 그린 스물한 가지 스타일"><meta property="og:image" content="video/25.jpg">
+<style>
+:root{color-scheme:light;--paper:#e9eeed;--card:#f8faf9;--ink:#12242a;--dim:#51666c;--line:#c6d1d0;--river:#0b6680;--deck:#c8321f;--n:7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;padding-bottom:132px}
+.wrap{max-width:1680px;margin:0 auto;padding:0 28px}
+header{padding:52px 0 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+h1{font-size:clamp(34px,4.6vw,64px);line-height:1.12;letter-spacing:-.035em;margin:0;font-weight:800;text-wrap:balance}header p{margin:0;max-width:58ch;color:var(--dim)}header p+p{margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:18px}
+button{font:inherit;color:inherit;cursor:pointer}.chip{background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 13px;min-height:40px}.chip:hover{border-color:var(--river)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.chip:disabled{opacity:.45;cursor:default}
+.sp{flex:1}:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:26px 16px}.grid.h{--n:4!important}
+.w{min-width:0}.pic{display:block;position:relative;width:100%;padding:0;border:0;background:#223;border-radius:4px;overflow:hidden;aspect-ratio:9/16;cursor:zoom-in}.h .pic{aspect-ratio:16/9}.pic video{display:block;width:100%;height:100%;object-fit:cover}
+.cap{display:flex;justify-content:space-between;gap:6px;margin-top:9px}.cap>div{min-width:0}.cap b{display:block;line-height:1.35}.cap small{color:var(--dim);font-size:13.5px}.cap label{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-8px -8px 0 0;cursor:pointer}.cap input{width:20px;height:20px;accent-color:var(--river);margin:0;cursor:pointer}
+h2{font-size:26px;letter-spacing:-.02em;margin:72px 0 4px}h2+p{margin:0 0 20px;color:var(--dim)}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}footer p{margin:0 0 6px;max-width:76ch}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);z-index:5;padding:10px 0 max(12px,env(safe-area-inset-bottom))}.bar .wrap{display:flex;gap:18px;align-items:center}
+#play{background:var(--river);color:#fff;border:0;border-radius:6px;min-width:76px;min-height:44px;font-weight:700}.time{flex:1;min-width:0}.beats{position:relative;height:30px;font-size:14px}.beats button{position:absolute;top:0;background:none;border:0;border-left:2px solid var(--line);padding:0 0 0 7px;height:28px;color:var(--dim);white-space:nowrap}.beats .s{display:none}.beats button:hover{color:var(--ink)}.beats button.on{color:var(--deck);border-color:var(--deck);font-weight:700}
+input[type=range]{display:block;width:100%;height:24px;margin:0;accent-color:var(--river);cursor:pointer}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:8px;width:fit-content;max-width:94vw;max-height:94dvh;overflow:auto}dialog::backdrop{background:rgba(8,20,24,.78)}.big{display:grid;grid-template-columns:auto minmax(0,360px)}.big video{display:block;height:min(86dvh,860px);aspect-ratio:9/16;background:#000}.big.h{grid-template-columns:minmax(0,1000px)}.big.h video{width:100%;height:auto;aspect-ratio:16/9}
+.info{padding:30px 32px;display:flex;flex-direction:column;gap:10px}.info h3{margin:0;font-size:32px;letter-spacing:-.03em;line-height:1.2}.info h3:focus{outline:0}.info p{margin:0}.info .t{color:var(--dim)}.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+[hidden]{display:none!important}
+@media(max-width:1300px){:root{--n:5}}@media(max-width:900px){:root{--n:3}.grid.h{--n:2!important}header{grid-template-columns:1fr;padding-top:34px}}
+@media(max-width:620px){:root{--n:2}.wrap{padding:0 16px}.grid{gap:20px 12px}.sp{display:none}.bar .wrap{gap:12px}.beats{font-size:12.5px}.beats button{padding-left:4px}.beats .l{display:none}.beats .s{display:inline}#play{min-width:60px}.big,.big.h{grid-template-columns:minmax(0,94vw)}.big video{width:100%;height:auto;max-height:62dvh;object-fit:contain}.info{padding:18px 18px 20px}.info h3{font-size:25px}.nav{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="wrap">
+<header><h1>같은 10초, 스물한 가지 그림</h1><div><p>서울 잠수교는 1976년에 놓였고, 1982년 그 위에 한 층이 더 올라가 국내 최초의 2층 다리가 됐습니다. 그 이야기의 10초를 스타일만 바꿔 다시 그렸습니다.</p><p>영상 생성 AI를 쓰지 않고, 클로드코드가 쓴 코드로 화면을 한 장씩 그렸습니다.</p></div></header>
+<div class="tools" id="tools"></div>
+<main><div class="grid" id="v"></div>
+<section id="more"><h2>처음 만든 네 편</h2><p>「1/2과 2/4는 왜 같은가」 15초를 네 가지 스타일로 그렸습니다. 소리는 없습니다.</p><div class="grid h" id="h"></div></section></main>
+<footer><p>다리와 산의 모양, 기둥 수, 물이 차는 속도는 그림에 맞춰 단순하게 그렸습니다. 실제 축척이 아닙니다.</p><p>칠판 분필은 anidoodle(Apache-2.0), 팝업북은 papercraft(MIT)의 코드를 가져다 썼고, 콜라주(분수)는 mg-styles-15(MIT)의 프롬프트를 바탕으로 했습니다. 입체 작품에는 three.js(MIT)를 썼습니다.</p></footer>
+</div>
+<div class="bar"><div class="wrap"><button id="play">멈춤</button><div class="time"><div class="beats" id="beats"></div><input type="range" id="seek" min="0" max="10" step="0.01" value="0" aria-label="모든 작품의 시각"></div><button class="chip" id="snd" aria-pressed="false">소리</button></div></div>
+<dialog id="dlg"><div class="big" id="big"><video id="bv" controls playsinline loop></video><div class="info"><h3 id="bn" tabindex="-1" autofocus></h3><p class="t" id="bt"></p><p id="bx"></p><div class="nav"><button class="chip" id="prev">이전</button><button class="chip" id="next">다음</button><button class="chip" id="close">닫기</button></div></div></div></dialog>
+<audio id="nar" src="video/narration.m4a" preload="none"></audio>
+<script>
+const W = [
+{"id": "05", "name": "종이 콜라주", "tool": "JavaScript + Canvas", "text": "오린 종이와 마스킹 테이프로 붙인 화면. 이 이야기의 첫 작품으로, 누르면 60초 전체가 나옵니다.", "v": true},
+{"id": "06", "name": "양모 펠트", "tool": "JavaScript + Canvas", "text": "같은 장면에서 재료만 양모로 바꿨습니다. 가장자리마다 바늘땀이 있습니다.", "v": true},
+{"id": "07", "name": "장난감 블록", "tool": "JavaScript + three.js", "text": "블록을 하나씩 쌓아 만든 입체 모형. 위층이 통째로 내려와 끼워집니다.", "v": true},
+{"id": "08", "name": "설계도", "tool": "Python + Manim", "text": "파란 도면에 흰 선이 그어지며 다리가 섭니다. 물이 차는 만큼 그래프도 올라갑니다.", "v": true},
+{"id": "09", "name": "수묵담채화", "tool": "GLSL + WebGL", "text": "먹이 종이에 번지는 모습을 계산했습니다. 붓이 지나간 자리에 다리가 생깁니다.", "v": true},
+{"id": "10", "name": "픽셀아트", "tool": "Python + Pillow", "text": "옛날 게임 화면처럼 점을 하나하나 찍었습니다. 위에는 수위 막대가 있습니다.", "v": true},
+{"id": "11", "name": "네온사인", "tool": "JavaScript + SVG", "text": "벽돌 벽에 달린 유리관에 불이 들어옵니다. 물에 비친 빛도 함께 흔들립니다.", "v": true},
+{"id": "12", "name": "나전칠기", "tool": "GLSL + WebGL", "text": "검은 옻칠 위의 자개. 보는 각도에 따라 색이 바뀌는 빛을 흉내 냈습니다.", "v": true},
+{"id": "13", "name": "유화", "tool": "GLSL + WebGL", "text": "굵은 붓질로 화면을 다시 칠합니다. 물난리 그림이 붓질째 돌아 맑은 날이 됩니다.", "v": true},
+{"id": "14", "name": "클레이", "tool": "GLSL + WebGL", "text": "점토 덩어리와 손자국. 1초에 12번만 움직여 스톱모션처럼 끊깁니다.", "v": true},
+{"id": "15", "name": "십자수", "tool": "JavaScript + Canvas", "text": "천 위에 실로 X자를 놓았습니다. 바늘이 위층 자리를 따라갑니다.", "v": true},
+{"id": "16", "name": "터미널", "tool": "JavaScript + Canvas", "text": "그림이 전부 글자입니다. 명령을 입력하면 다리가 섭니다.", "v": true},
+{"id": "17", "name": "목판화", "tool": "JavaScript + Canvas", "text": "굵은 먹선과 번지는 하늘. 폭풍이 오면 물마루가 말려 올라옵니다.", "v": true},
+{"id": "18", "name": "만화책", "tool": "JavaScript + SVG", "text": "만화 한 쪽을 통째로 그리고 카메라가 칸을 옮겨 다닙니다.", "v": true},
+{"id": "19", "name": "그림자극", "tool": "JavaScript + Canvas", "text": "등불 앞의 인형극. 천에서 먼 인형일수록 그림자가 흐립니다.", "v": true},
+{"id": "20", "name": "바우하우스 포스터", "tool": "JavaScript + SVG", "text": "원과 반원, 네모만으로 만들었습니다. 숫자 1982도 도형입니다.", "v": true},
+{"id": "21", "name": "모래그림", "tool": "Python + NumPy", "text": "불 켜진 유리판 위의 모래. 손이 쓸고 지나가면 다음 장면이 나옵니다.", "v": true},
+{"id": "22", "name": "플립보드", "tool": "HTML + CSS", "text": "공항 안내판처럼 작은 판 천여 장이 넘어가며 그림을 바꿉니다.", "v": true},
+{"id": "23", "name": "별 입자", "tool": "JavaScript + three.js", "text": "흩어진 별 3만여 개가 모여 다리와 글자가 됩니다.", "v": true},
+{"id": "24", "name": "종이접기", "tool": "JavaScript + three.js", "text": "각진 색종이 면으로 접었습니다. 위층은 부채처럼 접힌 채 들어와 펴집니다.", "v": true},
+{"id": "25", "name": "미니어처 디오라마", "tool": "Python + Blender", "text": "빛이 물을 지나는 길까지 계산했습니다. 잠긴 도로가 물속에 비칩니다.", "v": true},
+{"id": "01", "name": "피자 도형", "tool": "JavaScript + Canvas", "text": "분수를 피자 조각으로 보여 줍니다.", "v": false},
+{"id": "02", "name": "종이 콜라주", "tool": "JavaScript + Canvas", "text": "같은 대본을 오린 종이와 신문지로 바꿨습니다.", "v": false},
+{"id": "03", "name": "칠판 분필", "tool": "JavaScript + Anidoodle", "text": "글꼴을 쓰지 않고 한글을 획 순서대로 긋습니다.", "v": false},
+{"id": "04", "name": "팝업북", "tool": "JavaScript + Papercraft", "text": "책장을 넘기면 종이가 접혀 일어섭니다.", "v": false}];
+const $ = s => document.querySelector(s), el = (t, p = {}) => Object.assign(document.createElement(t), p), nar = $('#nar'), dlg = $('#dlg'), bv = $('#bv');
+let clock = 0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, sound = false, lang = '전체', only = false, cur = null, last = performance.now(); const pick = new Set(), seen = new Set();
+// 화면에 들어온 영상만 불러와 재생한다
+const io = new IntersectionObserver(es => es.forEach(e => { const w = e.target.w; if (e.isIntersecting) { seen.add(w); if (!w.vid.src) w.vid.src = src(w); } else { seen.delete(w); w.vid.pause(); } }), {rootMargin: '120px'});
+const src = w => `video/${w.id}${only ? '_hd' : ''}.mp4`;
+for (const w of W) {
+  const f = w.box = el('div', {className: 'w', w}), b = el('button', {className: 'pic', onclick: () => open_(w)}), c = el('div', {className: 'cap'}), d = el('div'), l = el('label', {title: '나란히 볼 작품으로 고르기'}); b.setAttribute('aria-label', w.name + ' 크게 보기');
+  w.vid = el('video', {muted: true, loop: true, playsInline: true, preload: 'auto', poster: `video/${w.id}.jpg`}); b.append(w.vid); d.append(el('b', {textContent: w.name}), el('small', {textContent: w.tool}));
+  w.chk = el('input', {type: 'checkbox', onchange: () => { w.chk.checked ? pick.add(w) : pick.delete(w); if (only && !pick.size) only = false; show(); }}); w.chk.setAttribute('aria-label', w.name + ' 고르기'); l.append(w.chk); c.append(d, l); f.append(b, c); $(w.v ? '#v' : '#h').append(f); io.observe(f);
+}
+const langs = ['전체', ...new Set(W.map(w => w.tool.split(' + ')[0]))], chips = langs.map(x => el('button', {className: 'chip', textContent: x, onclick: () => { lang = x; only = false; show(); }})), cmp = el('button', {className: 'chip', onclick: () => { only = !only; show(); scrollTo(0, $('#tools').offsetTop - 10); }}), clr = el('button', {className: 'chip', textContent: '고르기 해제', onclick: () => { pick.forEach(w => w.chk.checked = false); pick.clear(); only = false; show(); }});
+$('#tools').append(...chips, el('span', {className: 'sp'}), cmp, clr);
+let wasOnly = false;
+function show() {
+  for (const w of W) w.box.hidden = only ? !pick.has(w) : lang !== '전체' && !w.tool.startsWith(lang);
+  if (only !== wasOnly) { wasOnly = only; for (const w of W) if (w.vid.src && (!only || pick.has(w))) w.vid.src = src(w); }
+  chips.forEach((c, i) => c.setAttribute('aria-pressed', !only && langs[i] === lang)); cmp.textContent = only ? '모두 보기' : pick.size ? `고른 ${pick.size}편 나란히 보기` : '작품을 골라 나란히 보기'; cmp.disabled = !pick.size; cmp.setAttribute('aria-pressed', only); clr.hidden = !pick.size;
+  const n = W.filter(w => w.v && !w.box.hidden).length; $('#v').style.setProperty('--n', only ? Math.min(innerWidth < 620 ? 2 : 5, Math.max(innerWidth < 620 ? 2 : 3, n)) : ''); if (!only) $('#v').style.removeProperty('--n'); $('#v').hidden = !n; $('#more').hidden = !W.some(w => !w.v && !w.box.hidden);
+}
+// 모든 작품이 시계 하나를 따라간다. 세로 작품은 10초, 가로 작품은 15초마다 되풀이
+const BEATS = [[.6, '발상을 뒤집는다', '뒤집기'], [2.6, '하나 더 얹는다', '얹기'], [5.6, '1982', '1982'], [8.9, '잠긴다', '잠김']], bb = BEATS.map(([t, n, m], i) => { const b = el('button', {onclick: () => jump(t)}); b.append(el('span', {className: 'l', textContent: n}), el('span', {className: 's', textContent: m})); b.style.left = [0, 26, 56, 0][i] + '%'; $('#beats').append(b); return b; });
+bb[3].style.cssText = 'left:88%';
+function jump(t) { clock = t; seen.forEach(w => w.vid.readyState && (w.vid.currentTime = pos(w))); if (sound) nar.currentTime = t; }
+const pos = w => clock % (w.v ? 10 : 15);
+function tick(now) {
+  const dt = Math.min(.25, (now - last) / 1000); last = now; const run = playing && !dlg.open; if (run) clock = (clock + dt) % 30; const p = clock % 10;
+  for (const w of seen) { const v = w.vid; if (w.box.hidden || v.readyState < 2) continue; if (run && v.paused) v.play().catch(() => {}); if (!run && !v.paused) v.pause(); const D = w.v ? 10 : 15; let e = pos(w) - v.currentTime; e -= Math.round(e / D) * D; if (Math.abs(e) > (run ? .3 : .04) && !v.seeking) v.currentTime = Math.min(D - .04, pos(w)); else if (run) v.playbackRate = Math.abs(e) > .04 ? 1 + e * .6 : 1; }
+  if (sound && run) { if (nar.paused && p < 9.8) { nar.currentTime = p; nar.play().catch(() => {}); } else if (Math.abs(nar.currentTime - p) > .25 && p < 9.8) nar.currentTime = p; } else if (!nar.paused) nar.pause();
+  if (document.activeElement !== $('#seek') || run) $('#seek').value = p; bb.forEach((b, i) => b.classList.toggle('on', p >= [0, 1.9, 3.75, 7.45][i] && p < [1.9, 3.75, 7.45, 10][i])); requestAnimationFrame(tick);
+}
+const label = () => $('#play').textContent = playing ? '멈춤' : '재생';
+$('#play').onclick = () => { playing = !playing; label(); }; $('#seek').oninput = e => { playing = false; label(); jump(+e.target.value); }; $('#snd').onclick = () => { sound = !sound; $('#snd').setAttribute('aria-pressed', sound); };
+function open_(w) { cur = w; nar.pause(); $('#big').className = w.v ? 'big' : 'big h'; bv.poster = `video/${w.id}.jpg`; bv.src = `video/${w.id}_hd.mp4`; $('#bn').textContent = w.name; $('#bt').textContent = w.tool; $('#bx').textContent = w.text; if (!dlg.open) dlg.showModal(); bv.play().catch(() => {}); history.replaceState(null, '', '#' + w.id); }
+const step = d => { const a = W.filter(w => !w.box.hidden); open_(a[(a.indexOf(cur) + d + a.length) % a.length]); };
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#close').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); }; dlg.onclose = () => { bv.pause(); bv.removeAttribute('src'); bv.load(); last = performance.now(); history.replaceState(null, '', location.pathname + location.search); };
+addEventListener('resize', show); show(); label(); requestAnimationFrame(tick); const h = W.find(w => '#' + w.id === location.hash); if (h) open_(h);
+</script></body></html>
