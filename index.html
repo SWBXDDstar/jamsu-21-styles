@@ -4,29 +4,60 @@
 <meta name="description" content="잠수교가 2층 다리가 되는 10초를 서른세 가지 비주얼 스타일로 그렸습니다. 모두 클로드코드가 코드로 만든 영상입니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8321f' d='M0 7h32v5H0z'/%3E%3Cpath fill='%2312242a' d='M6 12h4v14H6zM22 12h4v14h-4z'/%3E%3Cpath fill='%230b6680' d='M0 20h32v12H0z'/%3E%3C/svg%3E">
 <meta property="og:title" content="같은 10초, 서른세 가지 그림"><meta property="og:description" content="잠수교가 2층 다리가 되는 10초를 코드로 그린 서른세 가지 스타일"><meta property="og:image" content="https://swbxddstar.github.io/jamsu-21-styles/video/25.jpg"><meta property="og:url" content="https://swbxddstar.github.io/jamsu-21-styles/"><meta property="og:type" content="website">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--paper:#e9eeed;--card:#f8faf9;--ink:#12242a;--dim:#51666c;--line:#c6d1d0;--river:#0b6680;--deck:#c8321f;--n:7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;padding-bottom:132px}
+/* 간격은 4의 배수, 글자 굵기는 400·600·700, 모서리는 조작 버튼 8 · 그림 8 · 큰 창 16 */
+:root{color-scheme:light;--paper:#e9eeed;--card:#f8faf9;--ink:#12242a;--dim:#4d6268;--mute:#6f8388;--line:rgba(18,36,42,.14);--rail:#a9b9ba;--river:#0b6680;--deck:#c8321f;--ease:cubic-bezier(.22,1,.36,1);--n:7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:136px}
 .wrap{max-width:1680px;margin:0 auto;padding:0 28px}
-header{padding:52px 0 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:end}
-h1{font-size:clamp(34px,4.6vw,64px);line-height:1.12;letter-spacing:-.035em;margin:0;font-weight:800;text-wrap:balance}header p{margin:0;max-width:58ch;color:var(--dim)}header p+p{margin-top:8px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:18px}
-button{font:inherit;color:inherit;cursor:pointer}.chip{background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 13px;min-height:40px}.chip:hover{border-color:var(--river)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.chip:disabled{opacity:.45;cursor:default}
-.sp{flex:1}:focus-visible{outline:3px solid var(--river);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:26px 16px}.grid.h{--n:4!important}
-.w{min-width:0}.pic{display:block;position:relative;width:100%;padding:0;border:0;background:#223;border-radius:4px;overflow:hidden;aspect-ratio:9/16;cursor:zoom-in}.h .pic{aspect-ratio:16/9}.pic video{display:block;width:100%;height:100%;object-fit:cover}
-.cap{display:flex;justify-content:space-between;gap:6px;margin-top:9px}.cap>div{min-width:0}.cap b{display:block;line-height:1.35}.cap small{color:var(--dim);font-size:13.5px}.cap label{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-8px -8px 0 0;cursor:pointer}.cap input{width:20px;height:20px;accent-color:var(--river);margin:0;cursor:pointer}
-h2{font-size:26px;letter-spacing:-.02em;margin:72px 0 4px}h2+p{margin:0 0 20px;color:var(--dim)}
-footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}footer p{margin:0 0 6px;max-width:76ch}
-.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);z-index:5;padding:10px 0 max(12px,env(safe-area-inset-bottom))}.bar .wrap{display:flex;gap:18px;align-items:center}
-#play{background:var(--river);color:#fff;border:0;border-radius:6px;min-width:76px;min-height:44px;font-weight:700}.time{flex:1;min-width:0}.beats{position:relative;height:30px;font-size:14px}.beats button{position:absolute;top:0;background:none;border:0;border-left:2px solid var(--line);padding:0 0 0 7px;height:28px;color:var(--dim);white-space:nowrap}.beats .s{display:none}.beats button:hover{color:var(--ink)}.beats button.on{color:var(--deck);border-color:var(--deck);font-weight:700}
-input[type=range]{display:block;width:100%;height:24px;margin:0;accent-color:var(--river);cursor:pointer}
-dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:8px;width:fit-content;max-width:94vw;max-height:94dvh;overflow:auto}dialog::backdrop{background:rgba(8,20,24,.78)}.big{display:grid;grid-template-columns:auto minmax(0,360px)}.big video{display:block;height:min(86dvh,860px);aspect-ratio:9/16;background:#000}.big.h{grid-template-columns:minmax(0,1000px)}.big.h video{width:100%;height:auto;aspect-ratio:16/9}
-.info{padding:30px 32px;display:flex;flex-direction:column;gap:10px}.info h3{margin:0;font-size:32px;letter-spacing:-.03em;line-height:1.2}.info h3:focus{outline:0}.info p{margin:0}.info .t{color:var(--dim)}.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+header{padding:56px 0 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+h1{font-size:clamp(36px,4.6vw,64px);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+header p{margin:0;max-width:58ch;color:var(--dim);text-wrap:pretty}header p+p{margin-top:8px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:20px}.sp{flex:1}.hint{color:var(--dim);font-size:14px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:40px;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.chip:hover{border-color:var(--mute)}.chip:active,#play:active{transform:scale(.97);transition-duration:0s}.chip:active{background:rgba(18,36,42,.08)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px 16px}.grid.h{--n:4!important}
+.w{min-width:0}.pic{display:block;position:relative;width:100%;padding:0;border:0;background:#22343a;border-radius:8px;overflow:hidden;aspect-ratio:9/16;cursor:zoom-in;transition:transform .2s var(--ease)}.pic:active{transform:scale(.98);transition-duration:0s}.pic.out{opacity:0}
+.h .pic{aspect-ratio:16/9}.pic video{display:block;width:100%;height:100%;object-fit:cover}
+.cap{display:flex;justify-content:space-between;gap:4px;margin-top:8px}.cap>div{min-width:0}.cap b{display:block;font-weight:600;line-height:24px}.cap small{display:block;color:var(--dim);font-size:13px;line-height:20px}
+.cap label{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-8px -10px 0 0;cursor:pointer}
+.cap input{appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--mute);border-radius:6px;cursor:pointer;background:center/14px no-repeat;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.cap label:hover input{border-color:var(--ink)}.cap label:active input{transform:scale(.88);transition-duration:0s}
+.cap input:checked{background-color:var(--river);border-color:var(--river);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E")}
+h2{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.01em;margin:72px 0 4px}h2+p{margin:0 0 20px;color:var(--dim)}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}footer p{margin:0 0 8px;max-width:76ch}
+/* 아래 막대: 비치는 판. 시간 막대는 작은 잠수교 */
+.bar{position:fixed;inset:auto 0 0;z-index:5;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:rgba(248,250,249,.9);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:0 -1px 0 var(--line)}
+.bar .wrap{display:flex;gap:20px;align-items:center}
+#play{background:var(--river);color:#fff;border:0;border-radius:8px;min-width:76px;min-height:44px;font-weight:600;transition:transform .15s var(--ease)}#snd{min-height:44px}
+.time{flex:1;min-width:0}.beats{position:relative;height:24px;font-size:14px;line-height:24px}
+.beats button{position:absolute;top:0;height:24px;padding:0;border:0;background:none;color:var(--dim);white-space:nowrap;transition:color .15s var(--ease)}.beats button::before{content:"";position:absolute;inset:-8px -8px 0}.beats button:last-child{left:auto!important;right:0}
+.beats .s{display:none}.beats button:hover{color:var(--ink)}.beats button.on{color:var(--deck);font-weight:600}
+.seek{position:relative;height:36px;margin-top:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px}.seek:active{cursor:grabbing}
+.seek i{position:absolute;display:block;pointer-events:none}
+.seek .r1,.seek .f1{left:0;right:0;top:20px;height:4px;border-radius:2px;background:var(--rail)}.seek .r2,.seek .f2{left:26%;right:0;top:10px;height:4px;border-radius:2px;background:var(--rail)}
+.seek .f1,.seek .f2{transform-origin:0 50%;transform:scaleX(0);border-radius:0}.seek .f1{background:var(--ink)}.seek .f2{background:var(--deck)}
+.seek .p1{left:0;right:0;top:24px;height:10px;background:repeating-linear-gradient(90deg,transparent 0 22px,var(--rail) 22px 25px,transparent 25px 48px)}.seek .p2{left:26%;right:0;top:14px;height:6px;background:repeating-linear-gradient(90deg,transparent 0 22px,var(--rail) 22px 25px,transparent 25px 48px)}
+.seek .wa{left:0;right:0;bottom:0;height:20px;background:var(--river);opacity:.45;transform-origin:50% 100%;transform:scaleY(.25)}
+.seek .th{left:-10px;top:12px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 2px 6px rgba(18,36,42,.25)}.seek .th::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:inherit;transition:transform .2s var(--ease)}.seek.grab .th::after{transform:scale(1.25);transition-duration:.08s}
+/* 크게 보기: 누른 작품에서 커지고 그 자리로 돌아간다 */
+dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:none;color:var(--ink);overflow:hidden}dialog[open]{display:grid;place-items:center}dialog::backdrop{background:none}
+.scrim{position:absolute;inset:0;background:#081418;opacity:0}
+.big{position:relative;display:grid;grid-template-columns:auto minmax(0,360px);transform-origin:0 0;--mh:min(86dvh,860px);--mw:calc(var(--mh)*9/16)}.big.h{grid-template-columns:auto;--mw:min(1000px,92vw,calc(66dvh*16/9));--mh:calc(var(--mw)*9/16)}
+.pane{position:relative;width:var(--mw);height:var(--mh);overflow:hidden;border-radius:16px 0 0 16px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.pane.grab{cursor:grabbing}.big.h .pane{border-radius:16px 16px 0 0}
+.sl{position:absolute;inset:0;display:grid;place-items:center}.sl>div{position:relative;width:var(--mw);height:var(--mh);background:#0c1a1f;overflow:hidden}.sl img,.sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sl video{opacity:0}.sl video.ok{opacity:1}
+.info{background:var(--card);border-radius:0 16px 16px 0;padding:32px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:var(--mh)}.big.h .info{border-radius:0 0 16px 16px;max-height:26dvh;padding:20px 24px;width:var(--mw)}
+.info h3{margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.info h3:focus{outline:0}.info p{margin:0}.info .t{color:var(--dim);font-size:14px}.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}.nav .chip{min-height:44px}#close{margin-left:auto}
 [hidden]{display:none!important}
-@media(max-width:1300px){:root{--n:5}}@media(max-width:900px){:root{--n:3}.grid.h{--n:2!important}header{grid-template-columns:1fr;padding-top:34px}}
-@media(max-width:620px){:root{--n:2}.wrap{padding:0 16px}.grid{gap:20px 12px}.sp{display:none}.bar .wrap{gap:12px}.beats{font-size:12.5px}.beats button{padding-left:4px}.beats .l{display:none}.beats .s{display:inline}#play{min-width:60px}.big,.big.h{grid-template-columns:minmax(0,94vw)}.big video{width:100%;height:auto;max-height:62dvh;object-fit:contain}.info{padding:18px 18px 20px}.info h3{font-size:25px}.nav{padding-top:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:1300px){:root{--n:5}}@media(max-width:900px){:root{--n:3}.grid.h{--n:2!important}header{grid-template-columns:1fr;padding-top:36px}}
+@media(max-width:620px){:root{--n:2}.wrap{padding:0 16px}.grid{gap:20px 12px}.sp{display:none}.hint{width:100%}.bar .wrap{gap:12px}.beats{font-size:13px}.beats .l{display:none}.beats .s{display:inline}#play{min-width:60px}}
+@media(max-width:760px){.big,.big.h{grid-template-columns:100vw;--mh:min(64dvh,calc(88vw*16/9));--mw:calc(var(--mh)*9/16)}.big.h{--mw:100vw;--mh:calc(100vw*9/16)}.pane{width:100vw}.pane,.big.h .pane{border-radius:0}.sl>div{border-radius:12px}.big.h .sl>div{border-radius:0}.info,.big.h .info{width:100vw;max-height:30dvh;margin-top:16px;border-radius:16px 16px 0 0;padding:20px 20px max(16px,env(safe-area-inset-bottom));gap:8px}.info h3{font-size:24px}.nav{padding-top:8px}dialog[open]{place-items:end center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip,.pic,#play,.cap input,.seek .th::after{transition:none}.chip:active,.pic:active,#play:active,.cap label:active input{transform:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.bar{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 -1px 0 var(--mute)}}
 </style></head><body>
 <div class="wrap">
 <header><h1>같은 10초, 서른세 가지 그림</h1><div><p>서울 잠수교는 1976년에 놓였고, 1982년 그 위에 한 층이 더 올라가 국내 최초의 2층 다리가 됐습니다. 그 이야기의 10초를 스타일만 바꿔 다시 그렸습니다.</p><p>영상 생성 AI를 쓰지 않고, 클로드코드가 쓴 코드로 화면을 한 장씩 그렸습니다.</p></div></header>
@@ -35,8 +66,8 @@ dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:
 <section id="more"><h2>처음 만든 네 편</h2><p>「1/2과 2/4는 왜 같은가」 15초를 네 가지 스타일로 그렸습니다. 소리는 없습니다.</p><div class="grid h" id="h"></div></section></main>
 <footer><p>다리와 산의 모양, 기둥 수, 물이 차는 속도는 그림에 맞춰 단순하게 그렸습니다. 실제 축척이 아닙니다.</p><p>칠판 분필은 anidoodle(Apache-2.0), 팝업북은 papercraft(MIT)의 코드를 가져다 썼고, 콜라주(분수)는 mg-styles-15(MIT)의 프롬프트를 바탕으로 했습니다. 입체 작품에는 three.js(MIT)를 썼습니다.</p></footer>
 </div>
-<div class="bar"><div class="wrap"><button id="play">멈춤</button><div class="time"><div class="beats" id="beats"></div><input type="range" id="seek" min="0" max="10" step="0.01" value="0" aria-label="모든 작품의 시각"></div><button class="chip" id="snd" aria-pressed="false">소리</button></div></div>
-<dialog id="dlg"><div class="big" id="big"><video id="bv" controls playsinline loop></video><div class="info"><h3 id="bn" tabindex="-1" autofocus></h3><p class="t" id="bt"></p><p id="bx"></p><div class="nav"><button class="chip" id="prev">이전</button><button class="chip" id="next">다음</button><button class="chip" id="close">닫기</button></div></div></div></dialog>
+<div class="bar"><div class="wrap"><button id="play">멈춤</button><div class="time"><div class="beats" id="beats"></div><div class="seek" id="seek" role="slider" tabindex="0" aria-label="모든 작품의 시각" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i class="p2"></i><i class="p1"></i><i class="r2"></i><i class="r1"></i><i class="f2"></i><i class="f1"></i><i class="wa"></i><i class="th"></i></div></div><button class="chip" id="snd" aria-pressed="false">소리</button></div></div>
+<dialog id="dlg" aria-labelledby="bn"><div class="scrim" id="scrim"></div><div class="big" id="big"><div class="pane" id="pane"></div><div class="info" id="info"><h3 id="bn" tabindex="-1" autofocus></h3><p class="t" id="bt"></p><p id="bx"></p><div class="nav"><button class="chip" id="prev">이전</button><button class="chip" id="next">다음</button><button class="chip" id="close">닫기</button></div></div></div></dialog>
 <audio id="nar" src="video/narration.m4a" preload="none"></audio>
 <script>
 const W = [
@@ -77,40 +108,113 @@ const W = [
 {"id": "02", "name": "종이 콜라주", "tool": "JavaScript + Canvas", "text": "같은 대본을 오린 종이와 신문지로 바꿨습니다.", "v": false},
 {"id": "03", "name": "칠판 분필", "tool": "JavaScript + Anidoodle", "text": "글꼴을 쓰지 않고 한글을 획 순서대로 긋습니다.", "v": false},
 {"id": "04", "name": "팝업북", "tool": "JavaScript + Papercraft", "text": "책장을 넘기면 종이가 접혀 일어섭니다.", "v": false}];
-const $ = s => document.querySelector(s), el = (t, p = {}) => Object.assign(document.createElement(t), p), nar = $('#nar'), dlg = $('#dlg'), bv = $('#bv');
-let clock = 0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, sound = false, lang = '전체', only = false, cur = null, last = performance.now(); const pick = new Set(), seen = new Set();
+const $ = s => document.querySelector(s), el = (t, p = {}) => Object.assign(document.createElement(t), p), nar = $('#nar'), dlg = $('#dlg'), seek = $('#seek'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+let clock = 0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, sound = false, held = false, lang = '전체', only = false, cur = null, last = performance.now(); const pick = new Set(), seen = new Set();
 // 화면에 들어온 영상만 불러와 재생한다
 const io = new IntersectionObserver(es => es.forEach(e => { const w = e.target.w; if (e.isIntersecting) { seen.add(w); if (!w.vid.src) w.vid.src = src(w); } else { seen.delete(w); w.vid.pause(); } }), {rootMargin: '120px'});
 const src = w => `video/${w.id}${only ? '_hd' : ''}.mp4`;
 for (const w of W) {
-  const f = w.box = el('div', {className: 'w', w}), b = el('button', {className: 'pic', onclick: () => open_(w)}), c = el('div', {className: 'cap'}), d = el('div'), l = el('label', {title: '나란히 볼 작품으로 고르기'}); b.setAttribute('aria-label', w.name + ' 크게 보기');
-  w.vid = el('video', {muted: true, loop: true, playsInline: true, preload: 'auto', poster: `video/${w.id}.jpg`}); b.append(w.vid); d.append(el('b', {textContent: w.name}), el('small', {textContent: w.tool}));
+  const f = w.box = el('div', {className: 'w', w}), b = el('button', {className: 'pic', onclick: () => openWork(w)}), c = el('div', {className: 'cap'}), d = el('div'), l = el('label', {title: '나란히 볼 작품으로 고르기'}); b.setAttribute('aria-label', w.name + ' 크게 보기');
+  w.pic = b; w.vid = el('video', {muted: true, loop: true, playsInline: true, preload: 'auto', poster: `video/${w.id}.jpg`}); b.append(w.vid); d.append(el('b', {textContent: w.name}), el('small', {textContent: w.tool}));
   w.chk = el('input', {type: 'checkbox', onchange: () => { w.chk.checked ? pick.add(w) : pick.delete(w); if (only && !pick.size) only = false; show(); }}); w.chk.setAttribute('aria-label', w.name + ' 고르기'); l.append(w.chk); c.append(d, l); f.append(b, c); $(w.v ? '#v' : '#h').append(f); io.observe(f);
 }
-const langs = ['전체', ...new Set(W.map(w => w.tool.split(' + ')[0]))], chips = langs.map(x => el('button', {className: 'chip', textContent: x, onclick: () => { lang = x; only = false; show(); }})), cmp = el('button', {className: 'chip', onclick: () => { only = !only; show(); scrollTo(0, $('#tools').offsetTop - 10); }}), clr = el('button', {className: 'chip', textContent: '고르기 해제', onclick: () => { pick.forEach(w => w.chk.checked = false); pick.clear(); only = false; show(); }});
-$('#tools').append(...chips, el('span', {className: 'sp'}), cmp, clr);
+const langs = ['전체', ...new Set(W.map(w => w.tool.split(' + ')[0]))], chips = langs.map(x => el('button', {className: 'chip', textContent: x, onclick: () => { lang = x; only = false; show(); }})), cmp = el('button', {className: 'chip', onclick: () => { only = !only; show(); scrollTo(0, $('#tools').offsetTop - 12); }}), clr = el('button', {className: 'chip', textContent: '고르기 해제', onclick: () => { pick.forEach(w => w.chk.checked = false); pick.clear(); only = false; show(); }});
+const hint = el('span', {className: 'hint', textContent: '제목 옆 네모를 눌러 고르면 나란히 볼 수 있습니다.'});
+$('#tools').append(...chips, el('span', {className: 'sp'}), hint, cmp, clr);
 let wasOnly = false;
 function show() {
   for (const w of W) w.box.hidden = only ? !pick.has(w) : lang !== '전체' && !w.tool.startsWith(lang);
   if (only !== wasOnly) { wasOnly = only; for (const w of W) if (w.vid.src && (!only || pick.has(w))) w.vid.src = src(w); }
-  chips.forEach((c, i) => c.setAttribute('aria-pressed', !only && langs[i] === lang)); cmp.textContent = only ? '모두 보기' : pick.size ? `고른 ${pick.size}편 나란히 보기` : '작품을 골라 나란히 보기'; cmp.disabled = !pick.size; cmp.setAttribute('aria-pressed', only); clr.hidden = !pick.size;
+  chips.forEach((c, i) => c.setAttribute('aria-pressed', !only && langs[i] === lang)); cmp.textContent = only ? '모두 보기' : `고른 ${pick.size}편 나란히 보기`; cmp.hidden = !pick.size; hint.hidden = !!pick.size; cmp.setAttribute('aria-pressed', only); clr.hidden = !pick.size;
   const n = W.filter(w => w.v && !w.box.hidden).length; $('#v').style.setProperty('--n', only ? Math.min(innerWidth < 620 ? 2 : 5, Math.max(innerWidth < 620 ? 2 : 3, n)) : ''); if (!only) $('#v').style.removeProperty('--n'); $('#v').hidden = !n; $('#more').hidden = !W.some(w => !w.v && !w.box.hidden);
 }
 // 모든 작품이 시계 하나를 따라간다. 세로 작품은 10초, 가로 작품은 15초마다 되풀이
-const BEATS = [[.6, '발상을 뒤집는다', '뒤집기'], [2.6, '하나 더 얹는다', '얹기'], [5.6, '1982', '1982'], [8.9, '잠긴다', '잠김']], bb = BEATS.map(([t, n, m], i) => { const b = el('button', {onclick: () => jump(t)}); b.append(el('span', {className: 'l', textContent: n}), el('span', {className: 's', textContent: m})); b.style.left = [0, 26, 56, 0][i] + '%'; $('#beats').append(b); return b; });
-bb[3].style.cssText = 'left:88%';
+const BEATS = [[.6, '발상을 뒤집는다', '뒤집기'], [2.6, '하나 더 얹는다', '얹기'], [5.6, '1982', '1982'], [8.9, '잠긴다', '잠김']], bb = BEATS.map(([t, n, m], i) => { const b = el('button', {onclick: () => jump(t)}); b.append(el('span', {className: 'l', textContent: n}), el('span', {className: 's', textContent: m})); b.style.left = [0, 26, 56, 89][i] + '%'; $('#beats').append(b); return b; });
 function jump(t) { clock = t; seen.forEach(w => w.vid.readyState && (w.vid.currentTime = pos(w))); if (sound) nar.currentTime = t; }
 const pos = w => clock % (w.v ? 10 : 15);
 function tick(now) {
-  const dt = Math.min(.25, (now - last) / 1000); last = now; const run = playing && !dlg.open; if (run) clock = (clock + dt) % 30; const p = clock % 10;
+  const dt = Math.min(.25, (now - last) / 1000); last = now; const run = playing && !dlg.open && !held; if (run) clock = (clock + dt) % 30; const p = clock % 10;
   for (const w of seen) { const v = w.vid; if (w.box.hidden || v.readyState < 2) continue; if (run && v.paused) v.play().catch(() => {}); if (!run && !v.paused) v.pause(); const D = w.v ? 10 : 15; let e = pos(w) - v.currentTime; e -= Math.round(e / D) * D; if (Math.abs(e) > (run ? .3 : .04) && !v.seeking) v.currentTime = Math.min(D - .04, pos(w)); else if (run) v.playbackRate = Math.abs(e) > .04 ? 1 + e * .6 : 1; }
   if (sound && run) { if (nar.paused && p < 9.8) { nar.currentTime = p; nar.play().catch(() => {}); } else if (Math.abs(nar.currentTime - p) > .25 && p < 9.8) nar.currentTime = p; } else if (!nar.paused) nar.pause();
-  if (document.activeElement !== $('#seek') || run) $('#seek').value = p; bb.forEach((b, i) => b.classList.toggle('on', p >= [0, 1.9, 3.75, 7.45][i] && p < [1.9, 3.75, 7.45, 10][i])); requestAnimationFrame(tick);
+  drawSeek(p); bb.forEach((b, i) => b.classList.toggle('on', p >= [0, 1.9, 3.75, 7.45][i] && p < [1.9, 3.75, 7.45, 10][i])); requestAnimationFrame(tick);
 }
 const label = () => $('#play').textContent = playing ? '멈춤' : '재생';
-$('#play').onclick = () => { playing = !playing; label(); }; $('#seek').oninput = e => { playing = false; label(); jump(+e.target.value); }; $('#snd').onclick = () => { sound = !sound; $('#snd').setAttribute('aria-pressed', sound); };
-function open_(w) { cur = w; nar.pause(); $('#big').className = w.v ? 'big' : 'big h'; bv.poster = `video/${w.id}.jpg`; bv.src = `video/${w.id}_hd.mp4`; $('#bn').textContent = w.name; $('#bt').textContent = w.tool; $('#bx').textContent = w.text; if (!dlg.open) dlg.showModal(); bv.play().catch(() => {}); history.replaceState(null, '', '#' + w.id); }
-const step = d => { const a = W.filter(w => !w.box.hidden); open_(a[(a.indexOf(cur) + d + a.length) % a.length]); };
-$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#close').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); }; dlg.onclose = () => { bv.pause(); bv.removeAttribute('src'); bv.load(); last = performance.now(); history.replaceState(null, '', location.pathname + location.search); };
-addEventListener('resize', show); show(); label(); requestAnimationFrame(tick); const h = W.find(w => '#' + w.id === location.hash); if (h) open_(h);
+$('#play').onclick = () => { playing = !playing; label(); }; $('#snd').onclick = () => { sound = !sound; $('#snd').setAttribute('aria-pressed', sound); };
+
+// ── 손맛 공통: 용수철(지금 값과 속도에서 이어진다), 끝에서 버티기, 던진 거리 짐작
+const spring = (x, response = .4, damping = 1) => ({x, v: 0, to: x, response, damping, step(dt) { if (!(dt > 0)) return; const w = 2 * Math.PI / this.response, n = Math.ceil(dt / .004), h = dt / n; for (let i = 0; i < n; i++) { this.v += (-w * w * (this.x - this.to) - 2 * this.damping * w * this.v) * h; this.x += this.v * h; } }, rest(e) { if (Math.abs(this.x - this.to) < e && Math.abs(this.v) < e * 12) { this.x = this.to; this.v = 0; return true; } return false; }, set(x) { this.x = this.to = x; this.v = 0; }});
+const rubber = (over, size) => over * size * .55 / (size + .55 * Math.abs(over)), project = v => v / 1000 * .99 / .01;
+const tracker = () => { let h = []; return {add(x, y) { const t = performance.now(); h.push([t, x, y]); h = h.filter(a => t - a[0] < 90); }, get() { const a = h[0], b = h[h.length - 1], dt = b && (performance.now() - a[0]) / 1000; return h.length < 2 || performance.now() - b[0] > 80 || dt < .004 ? [0, 0] : [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt]; }}; };
+
+// ── 시간 막대: 잡은 지점을 지키며 손가락을 그대로 따라온다
+let SW = 1, over = spring(0, .35), grabAt = 0, said = -1; const part = Object.fromEntries(['f1', 'f2', 'wa', 'th'].map(k => [k, seek.querySelector('.' + k)]));
+new ResizeObserver(() => SW = seek.clientWidth || 1).observe(seek);
+let seekT = performance.now();
+function drawSeek(p) {
+  const t = performance.now(); if (!held) { over.step(Math.min(.05, (t - seekT) / 1000)); over.rest(.1); } seekT = t;
+  part.f1.style.transform = `scaleX(${p / 10})`; part.f2.style.transform = `scaleX(${Math.max(0, p - 2.6) / 7.4})`; part.th.style.transform = `translateX(${p / 10 * SW + over.x}px)`;
+  part.wa.style.transform = `scaleY(${.25 + .75 * Math.min(1, Math.max(0, (p - 7.45) / 1.45))})`;
+  const n = Math.round(p); if (n !== said) { said = n; seek.setAttribute('aria-valuenow', n); seek.setAttribute('aria-valuetext', n + '초'); }
+}
+const scrub = e => { const x = e.clientX - seek.getBoundingClientRect().left - grabAt, c = Math.min(SW, Math.max(0, x)); over.set(rubber(x - c, 80)); clock = Math.min(9.95, c / SW * 10); };
+seek.onpointerdown = e => { if (e.button) return; seek.setPointerCapture(e.pointerId); held = true; seek.classList.add('grab'); const x = e.clientX - seek.getBoundingClientRect().left, at = clock % 10 / 10 * SW + over.x; grabAt = Math.abs(x - at) < 22 ? x - at : 0; scrub(e); };
+seek.onpointermove = e => { if (held) scrub(e); };
+seek.onpointerup = seek.onpointercancel = seek.onlostpointercapture = () => { if (!held) return; held = false; seek.classList.remove('grab'); over.to = 0; };
+seek.onkeydown = e => { const p = clock % 10, t = {ArrowRight: p + .5, ArrowUp: p + .5, ArrowLeft: p - .5, ArrowDown: p - .5, PageUp: p + 2, PageDown: p - 2, Home: 0, End: 9.95}[e.key]; if (t === undefined) return; e.preventDefault(); jump(Math.min(9.95, Math.max(0, t))); };
+
+// ── 크게 보기: 누른 작품에서 커지고, 옆으로 밀면 넘어가고, 아래로 내리면 닫힌다. 움직이는 중에도 언제든 잡힌다
+const big = $('#big'), pane = $('#pane'), info = $('#info'), scrim = $('#scrim'), grow = spring(0, .4), slide = spring(0, .35), drop = spring(0, .35);
+const bv = el('video', {controls: true, playsInline: true, loop: true}); bv.onplaying = bv.onloadeddata = () => bv.classList.add('ok');
+const cards = Array.from({length: 5}, () => { const s = el('div', {className: 'sl'}), m = el('div'), i = el('img', {alt: '', draggable: false}); m.append(i); s.append(m); pane.append(s); return {s, m, i, at: null}; });
+let list = [], idx = 0, lastF = 0, raf = 0, drag = null, home = null, lifted = null;
+const mod = (a, n) => (a % n + n) % n, at = i => list[mod(i, list.length)];
+function place() { const b = Math.round(slide.x); for (let i = b - 2; i <= b + 2; i++) { const c = cards[mod(i, 5)], w = at(i), key = i + ':' + w.id; if (c.at !== key) { if (bv.parentNode === c.m && i !== idx) bv.remove(); c.at = key; c.i.src = `video/${w.id}.jpg`; } const d = i - slide.x; c.s.style.visibility = Math.abs(d) < 1.2 ? '' : 'hidden'; c.s.style.transform = `translateX(${d * (pane.clientWidth + 16)}px)`; } }
+function load(fade) {
+  const w = cur = at(idx), c = cards[mod(idx, 5)]; if (c.at !== idx + ':' + w.id) { c.at = idx + ':' + w.id; c.i.src = `video/${w.id}.jpg`; }
+  bv.classList.remove('ok'); c.m.append(bv); bv.src = `video/${w.id}_hd.mp4`; bv.play().catch(() => {});
+  $('#bn').textContent = w.name; $('#bt').textContent = w.tool; $('#bx').textContent = w.text; info.scrollTop = 0; if (fade) for (const e of [$('#bn'), $('#bt'), $('#bx')]) e.animate({opacity: [0, 1]}, {duration: 180, easing: 'ease-out'});
+  lift(w); history.replaceState(null, '', '#' + w.id);
+}
+function lift(w) { if (lifted) lifted.pic.classList.remove('out'); lifted = w; if (w && !calm.matches) w.pic.classList.add('out'); }
+function measure() { big.style.transform = 'none'; const b = big.getBoundingClientRect(), m = cards[mod(idx, 5)].m; home = {x: b.left, y: b.top, w: m.offsetWidth, mx: (pane.clientWidth - m.offsetWidth) / 2}; }
+function draw() {
+  place(); const g = grow.x, d = drop.x, shade = Math.max(0, Math.min(1, g)) * (1 - Math.min(.7, Math.max(0, d) / 500)); scrim.style.opacity = shade * .8;
+  if (calm.matches) { big.style.opacity = g; big.style.transform = `translateY(${d}px)`; return; }
+  const r = cur.pic.getBoundingClientRect(), near = r.width && r.bottom > 0 && r.top < innerHeight, k = near ? r.width / home.w : .9, s = (k + (1 - k) * g) * (1 - Math.min(.12, Math.max(0, d) / 2500));
+  const x0 = near ? r.left - home.mx * k : home.x + big.offsetWidth * .05, y0 = near ? r.top : home.y + 24;
+  big.style.opacity = near ? 1 : g; info.style.opacity = Math.max(0, Math.min(1, g * 2.2 - 1.2)); big.style.transform = `translate(${x0 + (home.x - x0) * g - home.x + big.offsetWidth * (1 - s) / 2 * Math.min(1, Math.max(0, d) / 60)}px,${y0 + (home.y - y0) * g - home.y + d}px) scale(${s})`;
+}
+function frame(t) {
+  const dt = Math.min(.05, (t - lastF) / 1000); lastF = t; grow.step(dt); if (!drag || drag.axis !== 'x') slide.step(dt); if (!drag || drag.axis !== 'y') drop.step(dt);
+  const still = [grow.rest(.002), slide.rest(.0008), drop.rest(.2)].every(Boolean); draw();
+  if (!grow.to && grow.x < .012 && !drag) { raf = 0; return dlg.close(); }
+  raf = still && !drag ? 0 : requestAnimationFrame(frame);
+}
+const wake = () => { if (!raf) { lastF = performance.now(); raf = requestAnimationFrame(frame); } };
+function openWork(w) {
+  nar.pause(); list = W.filter(x => !x.box.hidden && x.v === w.v); idx = list.indexOf(w); if (idx < 0) { list = [w]; idx = 0; } slide.set(idx); drop.set(0); grow.set(0); cards.forEach(c => c.at = null); big.className = w.v ? 'big' : 'big h'; $('#prev').hidden = $('#next').hidden = list.length < 2;
+  if (!dlg.open) dlg.showModal(); cur = w; place(); load(); measure(); grow.to = 1; draw(); wake();
+}
+function shut() { if (!dlg.open || !grow.to) return; grow.to = 0; drop.to = 0; const r = cur.pic.getBoundingClientRect(); if (r.width && (r.top < 0 || r.bottom > innerHeight - 90)) cur.pic.scrollIntoView({block: 'center', behavior: 'instant'}); wake(); }
+function go(i, v = 0) { slide.damping = v ? .85 : 1; slide.v = v; slide.to = i; if (calm.matches) slide.set(i); if (i !== idx) { idx = i; load(true); } wake(); }
+const step = d => { if (list.length > 1) go(idx + d, 0); };
+pane.onpointerdown = e => { if (e.button || drag) return; const r = bv.getBoundingClientRect(); if (e.target === bv && e.clientY > r.bottom - 76) return; drag = {id: e.pointerId, x: e.clientX, y: e.clientY, axis: '', tr: tracker(), from: idx}; drag.tr.add(e.clientX, e.clientY); if (!grow.to) { grow.to = 1; wake(); } };
+pane.onpointermove = e => {
+  if (!drag || e.pointerId !== drag.id) return; drag.tr.add(e.clientX, e.clientY); let dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.axis) { if (Math.hypot(dx, dy) < 10) return; drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; drag.x = e.clientX; drag.y = e.clientY; drag.s0 = slide.x; drag.d0 = drop.x; dx = dy = 0; pane.setPointerCapture(e.pointerId); pane.classList.add('grab'); }
+  if (drag.axis === 'x') { const w = pane.clientWidth + 16; slide.v = 0; slide.x = drag.s0 - (list.length > 1 ? dx : rubber(dx, w)) / w; } else { const y = drag.d0 + dy; drop.v = 0; drop.x = y < 0 ? rubber(y, 200) : y; } wake();
+};
+const drop_ = e => {
+  if (!drag || e.pointerId !== drag.id) return; const d = drag, [vx, vy] = e.type === 'pointercancel' ? [0, 0] : d.tr.get(); drag = null; pane.classList.remove('grab'); if (!d.axis) return;
+  if (d.axis === 'x') { const w = pane.clientWidth + 16, v = -vx / w, end = Math.round(slide.x + project(v)); go(list.length > 1 ? Math.max(d.from - 1, Math.min(d.from + 1, end)) : idx, v || 1e-6); }
+  else { drop.v = vy; drop.to = 0; if (drop.x + project(vy) > 140) shut(); else wake(); }
+};
+pane.onpointerup = pane.onpointercancel = drop_;
+pane.addEventListener('click', e => { if (e.target === pane) e.preventDefault(); }, true);
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#close').onclick = shut; scrim.onclick = shut; dlg.onclick = e => { if (e.target === dlg) shut(); };
+dlg.oncancel = e => { e.preventDefault(); shut(); }; dlg.onkeydown = e => { if (e.target === bv) return; if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); };
+dlg.addEventListener('wheel', e => { if (!info.contains(e.target)) e.preventDefault(); }, {passive: false});
+dlg.onclose = () => { cancelAnimationFrame(raf); raf = 0; drag = null; grow.set(0); bv.pause(); bv.removeAttribute('src'); bv.load(); bv.remove(); lift(null); last = performance.now(); history.replaceState(null, '', location.pathname + location.search); };
+addEventListener('resize', () => { if (dlg.open) { measure(); draw(); } });
+addEventListener('resize', show); show(); label(); requestAnimationFrame(tick); const h = W.find(w => '#' + w.id === location.hash); if (h) { h.box.scrollIntoView({block: 'center', behavior: 'instant'}); openWork(h); }
 </script></body></html>
